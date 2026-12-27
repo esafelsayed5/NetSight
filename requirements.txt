@@ -2,3 +2,5 @@
 pysqlite3-binary==0.5.4.post2
 openai==3.76.1
 python-dotenv==1.2.5
+openai==3.76.1
+python-dotenv==1.2.5
