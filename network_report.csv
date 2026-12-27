@@ -1,0 +1,6 @@
+cell_name,throughput_mbps,latency_ms,packet_loss,status
+Cell_A,81.85,22.5,0.65,Good
+Cell_B,115.4,16.5,0.3,Good
+Cell_C,35.2,65.0,3.5,Poor
+Cell_D,95.0,22.0,0.6,Good
+Cell_E,88.4,28.0,1.0,Good
