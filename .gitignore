@@ -22,3 +22,8 @@ ml/dnn_model.keras
 # Spark temporary files
 *.crc
 _SUCCESS
+
+# JMeter temporary files
+jmeter.log
+tests/performance_report/*
+!tests/performance_report/statistics.json

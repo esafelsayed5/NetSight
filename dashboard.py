@@ -728,15 +728,9 @@ elif page == "Hypothesis Testing":
 
     h = hypothesis.iloc[0]
 
-    st.markdown(
-        "**H0:** There is no difference in average "
-        "dropped calls between latency groups."
-    )
+    st.markdown("**H0:** Mean dropped calls at high latency are less than or equal to those at low latency.")
 
-    st.markdown(
-        "**H1:** Average dropped calls differ "
-        "between latency groups."
-    )
+    st.markdown("**H1:** Mean dropped calls at high latency are greater than those at low latency.")
 
     c1, c2, c3 = st.columns(3)
 
