@@ -1,0 +1,4 @@
+run,csv_seconds,parquet_seconds
+1,1.096,0.33
+2,0.556,0.217
+3,0.505,0.155

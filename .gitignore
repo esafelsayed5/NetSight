@@ -1,3 +1,24 @@
 venv/
 __pycache__/
 hadoop-3.4.1.tar.gz
+
+# Generated datasets
+bigdata/KPIs_*.csv
+analytics/cleaned_kpis.csv
+
+# Backup files
+dashboard_backup.py
+
+# Temporary files
+*.pyc
+.env
+
+# Machine Learning generated files
+ml/train_data/
+ml/test_data/
+ml/random_forest_model/
+ml/dnn_model.keras
+
+# Spark temporary files
+*.crc
+_SUCCESS

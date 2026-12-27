@@ -1,0 +1,2 @@
+Cells Tested,Low Latency Records,High Latency Records,Low Latency Average Dropped Calls,High Latency Average Dropped Calls,T Statistic,P Value,Significance Level,Decision
+100,542858,457142,1.5400562136598683,4.170698561287508,875.1695299040829,1.3063520387055076e-194,0.05,Reject H0

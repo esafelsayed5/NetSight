@@ -1,0 +1,172 @@
+digraph NetSight {
+
+    rankdir=TB;
+    bgcolor="white";
+    labelloc="t";
+    label="NetSight Analytics - System Architecture";
+    fontsize=24;
+    fontname="Arial";
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Arial",
+        fontsize=12,
+        color="#34495E",
+        margin=0.2
+    ];
+
+    edge [color="#64748B", arrowsize=0.8];
+
+    subgraph cluster_data {
+        label="1. Data Sources";
+        color="#94A3B8";
+
+        SQLite [
+            label="SQLite Database\nCells, Users, KPIs,\nOutages, Tickets",
+            fillcolor="#DBEAFE"
+        ];
+
+        CSV [
+            label="Original CSV Files",
+            fillcolor="#DBEAFE"
+        ];
+
+        Simulated [
+            label="Simulated Telecom Dataset\n10K / 100K / 1M Records",
+            fillcolor="#DBEAFE"
+        ];
+
+        SQLite -> CSV;
+    }
+
+    subgraph cluster_storage {
+        label="2. Data Storage";
+        color="#94A3B8";
+
+        HDFS [
+            label="Hadoop HDFS",
+            fillcolor="#FEF3C7"
+        ];
+
+        MongoDB [
+            label="MongoDB\nKPI Documents",
+            fillcolor="#DCFCE7"
+        ];
+
+        Parquet [
+            label="Parquet Storage",
+            fillcolor="#FEF3C7"
+        ];
+    }
+
+    subgraph cluster_processing {
+        label="3. Big Data Processing";
+        color="#94A3B8";
+
+        Hadoop [
+            label="Hadoop MapReduce\nDropped Calls per Cell",
+            fillcolor="#FFEDD5"
+        ];
+
+        SparkRDD [
+            label="Spark RDD\nDropped Calls per Cell",
+            fillcolor="#FFEDD5"
+        ];
+
+        SparkSQL [
+            label="Spark SQL\nThroughput and Latency",
+            fillcolor="#FFEDD5"
+        ];
+
+        MongoQueries [
+            label="MongoDB Queries\nAggregation Pipelines",
+            fillcolor="#DCFCE7"
+        ];
+    }
+
+    subgraph cluster_analytics {
+        label="4. Data Analytics";
+        color="#94A3B8";
+
+        Cleaning [
+            label="Data Cleaning and Exploration",
+            fillcolor="#EDE9FE"
+        ];
+
+        Statistics [
+            label="Summary Statistics\nCorrelation Analysis",
+            fillcolor="#EDE9FE"
+        ];
+
+        Hypothesis [
+            label="Hypothesis Testing",
+            fillcolor="#EDE9FE"
+        ];
+    }
+
+    subgraph cluster_ml {
+        label="5. Machine and Deep Learning";
+        color="#94A3B8";
+
+        MLlib [
+            label="Spark MLlib\nRandom Forest Regression",
+            fillcolor="#FCE7F3"
+        ];
+
+        DNN [
+            label="TensorFlow\nDeep Neural Network",
+            fillcolor="#FCE7F3"
+        ];
+
+        Comparison [
+            label="Model Comparison\nRMSE, MAE, R2",
+            fillcolor="#FCE7F3"
+        ];
+
+        MLlib -> Comparison;
+        DNN -> Comparison;
+    }
+
+    Results [
+        label="Analysis Results\nCSV Files and Charts",
+        fillcolor="#E0F2FE"
+    ];
+
+    Dashboard [
+        label="Streamlit Dashboard\nNetSight Analytics",
+        fillcolor="#BFDBFE",
+        fontsize=16,
+        penwidth=2
+    ];
+
+    CSV -> HDFS;
+    Simulated -> HDFS;
+    Simulated -> MongoDB;
+    Simulated -> Cleaning;
+
+    HDFS -> Hadoop;
+    HDFS -> SparkRDD;
+    HDFS -> SparkSQL;
+
+    SparkSQL -> Parquet;
+    Parquet -> SparkSQL;
+
+    MongoDB -> MongoQueries;
+
+    Cleaning -> Statistics;
+    Cleaning -> Hypothesis;
+    Cleaning -> MLlib;
+    Cleaning -> DNN;
+
+    Hadoop -> Results;
+    SparkRDD -> Results;
+    SparkSQL -> Results;
+    MongoQueries -> Results;
+    Statistics -> Results;
+    Hypothesis -> Results;
+    Comparison -> Results;
+
+    Results -> Dashboard;
+    SQLite -> Dashboard;
+}
