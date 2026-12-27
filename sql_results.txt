@@ -1,0 +1,75 @@
+
+Query 1
+--------------------------------------------------
+cell_id | cell_name | location | technology | status
+1 | Cell_A | Cairo | 4G | Active
+2 | Cell_B | Giza | 5G | Active
+3 | Cell_C | Alexandria | 4G | Inactive
+4 | Cell_D | Mansoura | 5G | Active
+5 | Cell_E | Tanta | 4G | Active
+
+Query 2
+--------------------------------------------------
+cell_name | location | technology
+Cell_A | Cairo | 4G
+Cell_B | Giza | 5G
+Cell_D | Mansoura | 5G
+Cell_E | Tanta | 4G
+
+Query 3
+--------------------------------------------------
+total_dropped_calls
+22
+
+Query 4
+--------------------------------------------------
+avg_throughput | avg_latency | avg_packet_loss
+87.59 | 27.57 | 1.0
+
+Query 5
+--------------------------------------------------
+total_tickets
+5
+
+Query 6
+--------------------------------------------------
+cell_name | location | throughput_mbps | latency_ms | dropped_calls
+Cell_A | Cairo | 85.5 | 20.0 | 2
+Cell_A | Cairo | 78.2 | 25.0 | 3
+Cell_B | Giza | 120.5 | 15.0 | 1
+Cell_B | Giza | 110.3 | 18.0 | 2
+Cell_C | Alexandria | 35.2 | 65.0 | 8
+Cell_D | Mansoura | 95.0 | 22.0 | 2
+Cell_E | Tanta | 88.4 | 28.0 | 4
+
+Query 7
+--------------------------------------------------
+cell_name | location | cause | status
+Cell_A | Cairo | Power Failure | Resolved
+Cell_B | Giza | None | None
+Cell_C | Alexandria | Hardware Failure | Ongoing
+Cell_D | Mansoura | None | None
+Cell_E | Tanta | Network Congestion | Resolved
+
+Query 8
+--------------------------------------------------
+username | region | title | priority | status
+Ahmed | Cairo | Slow Internet | High | Closed
+Omar | Giza | Connection Problem | Medium | Open
+Mariam | Alexandria | No Network | High | In Progress
+Youssef | Mansoura | High Latency | Low | Open
+Salma | Tanta | Network Congestion | Medium | Closed
+
+Query 9
+--------------------------------------------------
+cell_name | avg_throughput | avg_latency | total_dropped_calls
+Cell_A | 81.85 | 22.5 | 5
+Cell_B | 115.4 | 16.5 | 3
+Cell_C | 35.2 | 65.0 | 8
+Cell_D | 95.0 | 22.0 | 2
+Cell_E | 88.4 | 28.0 | 4
+
+Query 10
+--------------------------------------------------
+cell_name | avg_throughput
+Cell_C | 35.2

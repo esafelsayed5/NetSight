@@ -1,0 +1,87 @@
+digraph NetSight_ERD {
+
+    graph [
+        rankdir=LR,
+        bgcolor="white",
+        pad=0.5,
+        nodesep=0.8,
+        ranksep=1.5,
+        label="NetSight - Entity Relationship Diagram",
+        labelloc=t,
+        fontsize=24,
+        fontname="Arial Bold"
+    ];
+
+    node [
+        shape=record,
+        style=filled,
+        fillcolor="#EAF2F8",
+        color="#1B4F72",
+        fontname="Arial",
+        fontsize=13,
+        penwidth=1.5,
+        margin="0.2,0.15"
+    ];
+
+    edge [
+        color="#2471A3",
+        penwidth=1.5,
+        fontname="Arial",
+        fontsize=11,
+        dir=both,
+        arrowtail=none,
+        arrowhead=none,
+        labeldistance=2
+    ];
+
+    Cells [
+        fillcolor="#D6EAF8",
+        label="{Cells|PK  cell_id\lcell_name\llocation\ltechnology\lstatus\l}"
+    ];
+
+    Users [
+        fillcolor="#D5F5E3",
+        label="{Users|PK  user_id\lusername\lregion\lsubscription_type\l}"
+    ];
+
+    KPIs [
+        fillcolor="#FCF3CF",
+        label="{KPIs|PK  kpi_id\lFK  cell_id\lrecorded_at\lthroughput_mbps\llatency_ms\ldropped_calls\lpacket_loss\l}"
+    ];
+
+    Outages [
+        fillcolor="#FADBD8",
+        label="{Outages|PK  outage_id\lFK  cell_id\lstart_time\lend_time\lcause\lstatus\l}"
+    ];
+
+    Tickets [
+        fillcolor="#E8DAEF",
+        label="{Tickets|PK  ticket_id\lFK  user_id\lFK  cell_id\lFK  outage_id (optional)\ltitle\ldescription\lpriority\lstatus\lcreated_at\l}"
+    ];
+
+    Cells -> KPIs [
+        taillabel="1",
+        headlabel="0..*"
+    ];
+
+    Cells -> Outages [
+        taillabel="1",
+        headlabel="0..*"
+    ];
+
+    Cells -> Tickets [
+        taillabel="1",
+        headlabel="0..*"
+    ];
+
+    Users -> Tickets [
+        taillabel="1",
+        headlabel="0..*"
+    ];
+
+    Outages -> Tickets [
+        taillabel="0..1",
+        headlabel="0..*"
+    ];
+
+}
