@@ -1,0 +1,6 @@
+cell_id,cell_name,location,technology,status
+1,Cell_A,Cairo,4G,Active
+2,Cell_B,Giza,5G,Active
+3,Cell_C,Alexandria,4G,Inactive
+4,Cell_D,Mansoura,5G,Active
+5,Cell_E,Tanta,4G,Active
