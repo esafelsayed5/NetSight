@@ -1,0 +1,34 @@
+{
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 50,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 2.3,
+    "medianResTime" : 2.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 29.0,
+    "pct1ResTime" : 2.8999999999999986,
+    "pct2ResTime" : 4.0,
+    "pct3ResTime" : 29.0,
+    "throughput" : 14.351320321469576,
+    "receivedKBytesPerSec" : 94.36273410591275,
+    "sentKBytesPerSec" : 1.6677803889207807
+  },
+  "NetSight Dashboard" : {
+    "transaction" : "NetSight Dashboard",
+    "sampleCount" : 50,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 2.3,
+    "medianResTime" : 2.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 29.0,
+    "pct1ResTime" : 2.8999999999999986,
+    "pct2ResTime" : 4.0,
+    "pct3ResTime" : 29.0,
+    "throughput" : 14.351320321469576,
+    "receivedKBytesPerSec" : 94.36273410591275,
+    "sentKBytesPerSec" : 1.6677803889207807
+  }
+}
