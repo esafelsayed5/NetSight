@@ -143,6 +143,111 @@ if page == "Network Overview":
     else:
         st.success("All cells have good performance.")
 
+
+    st.divider()
+    st.subheader("AI Ticket Assistant")
+
+    from gpt_assistant import analyze_ticket
+
+    if not tickets.empty:
+
+        selected_id = st.selectbox(
+            "Select a Ticket",
+            tickets["ticket_id"].tolist()
+        )
+
+        ticket = tickets[
+            tickets["ticket_id"] == selected_id
+        ].iloc[0]
+
+        st.write("Title:", ticket["title"])
+        st.write("Description:", ticket["description"])
+        st.write("Priority:", ticket["priority"])
+        st.write("Status:", ticket["status"])
+
+        mode = st.radio(
+            "Analysis Mode",
+            ["Offline Demo", "OpenAI GPT"],
+            horizontal=True
+        )
+
+        if st.button("Analyze Ticket"):
+
+            if mode == "OpenAI GPT":
+
+                with st.spinner("Analyzing ticket..."):
+                    result = analyze_ticket(
+                        ticket["title"],
+                        ticket["description"]
+                    )
+
+                if result.startswith(("API Error", "API key")):
+                    st.error(result)
+                else:
+                    st.subheader("GPT Analysis")
+                    st.write(result)
+
+            else:
+                st.info("Offline demo using predefined rules. No GPT request.")
+
+                solutions = {
+                    "Slow Internet": [
+                        "Network congestion or weak signal.",
+                        "Check signal strength.",
+                        "Review cell throughput.",
+                        "Check network congestion."
+                    ],
+                    "Connection Problem": [
+                        "Coverage or connectivity issue.",
+                        "Check network coverage.",
+                        "Restart the device.",
+                        "Check cell availability."
+                    ],
+                    "No Network": [
+                        "Possible cell outage.",
+                        "Check cell status.",
+                        "Review active outages.",
+                        "Contact the maintenance team."
+                    ],
+                    "High Latency": [
+                        "Network congestion or routing issue.",
+                        "Measure network latency.",
+                        "Check packet loss.",
+                        "Review network traffic."
+                    ],
+                    "Network Congestion": [
+                        "High network traffic.",
+                        "Check cell utilization.",
+                        "Review peak traffic hours.",
+                        "Evaluate load balancing."
+                    ]
+                }
+
+                solution = solutions.get(
+                    ticket["title"],
+                    [
+                        "Undetermined network issue.",
+                        "Check network KPIs.",
+                        "Review outage records.",
+                        "Contact technical support."
+                    ]
+                )
+
+                st.markdown("**Ticket Summary**")
+                st.write(ticket["title"])
+
+                st.markdown("**Possible Cause**")
+                st.write(solution[0])
+
+                st.markdown("**Troubleshooting Steps**")
+                for i, step in enumerate(solution[1:], 1):
+                    st.write(f"{i}. {step}")
+
+    else:
+        st.info("No tickets available.")
+
+    st.divider()
+
     st.subheader("Hadoop MapReduce Results")
 
     hadoop_path = (
