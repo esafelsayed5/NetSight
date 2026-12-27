@@ -122,3 +122,43 @@ http://localhost:8501
 ## Conclusion
 
 NetSight demonstrates how Python, SQLite, Pandas, and Streamlit can be used together to monitor network performance, analyze cellular network data, and identify network problems using a simple interactive dashboard.
+
+## Hadoop HDFS Integration
+
+NetSight uses Apache Hadoop 3.4.1 to store and process network monitoring data.
+
+The five CSV datasets are uploaded to Hadoop Distributed File System (HDFS):
+
+- Cells.csv
+- Users.csv
+- KPIs.csv
+- Outages.csv
+- Tickets.csv
+
+HDFS directory: `/NetSight/`
+
+## Hadoop MapReduce Analysis
+
+NetSight uses Hadoop Streaming with Python Mapper and Reducer scripts to calculate the average network throughput for each cell.
+
+The Mapper reads `KPIs.csv` and extracts cell IDs and throughput values.
+
+The Reducer groups records by cell ID and calculates the average throughput.
+
+### MapReduce Results
+
+| Cell | Average Throughput (Mbps) |
+|---|---:|
+| Cell_A | 81.85 |
+| Cell_B | 115.40 |
+| Cell_C | 35.20 |
+| Cell_D | 95.00 |
+| Cell_E | 88.40 |
+
+The results are stored in HDFS at `/NetSight/throughput_results/` and exported locally to `mapreduce/throughput_results.txt`.
+
+## Dashboard Integration
+
+The Streamlit dashboard displays Hadoop MapReduce results in a table and bar chart, allowing users to compare network throughput across all five cells.
+
+The dashboard successfully integrates SQLite, Pandas, Hadoop HDFS, and Hadoop MapReduce.
