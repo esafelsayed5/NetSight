@@ -39,7 +39,7 @@ def load_csv(path):
 
 
 def load_sql(query):
-    with sqlite3.connect(DB_PATH) as conn:
+    with sqlite3.connect(DB_PATH.as_uri() + "?mode=ro", uri=True) as conn:
         return pd.read_sql_query(query, conn)
 
 
