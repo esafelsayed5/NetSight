@@ -1,0 +1,112 @@
+digraph NetSight {
+    graph [
+        rankdir=LR,
+        bgcolor="white",
+        fontname="Arial",
+        fontsize=22,
+        label="NetSight - UML Use Case Diagram",
+        labelloc=t,
+        pad=0.5,
+        nodesep=0.35,
+        ranksep=1.2,
+        dpi=180
+    ];
+
+    node [
+        fontname="Arial",
+        fontsize=12
+    ];
+
+    edge [
+        dir=none,
+        color="#64748B",
+        penwidth=1.3
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#DBEAFE",
+        color="#2563EB",
+        fontcolor="#1E3A8A",
+        penwidth=1.5
+    ];
+
+    engineer [label="<<actor>>\nNetwork Engineer"];
+    admin [label="<<actor>>\nNetwork Administrator"];
+    support [label="<<actor>>\nSupport Engineer"];
+    analyst [label="<<actor>>\nData Analyst"];
+    manager [label="<<actor>>\nManagement"];
+
+    {rank=same; engineer; admin; support; analyst; manager;}
+
+    subgraph cluster_system {
+        label="NetSight System";
+        fontsize=18;
+        fontname="Arial Bold";
+        color="#0F172A";
+        penwidth=2;
+        style="rounded";
+        margin=25;
+
+        node [
+            shape=ellipse,
+            style=filled,
+            fillcolor="#F0FDF4",
+            color="#16A34A",
+            fontcolor="#14532D",
+            penwidth=1.3
+        ];
+
+        uc1 [label="Monitor Network KPIs"];
+        uc2 [label="View Cell Performance"];
+        uc3 [label="View Network Alerts"];
+        uc4 [label="Monitor Cell Status"];
+        uc5 [label="View Network Outages"];
+        uc6 [label="View Support Tickets"];
+        uc7 [label="Analyze Tickets Using GPT"];
+        uc8 [label="Run Offline Ticket Demo"];
+        uc9 [label="View Big Data Analytics"];
+        uc10 [label="Compare Hadoop and Spark"];
+        uc11 [label="View Statistical Analysis"];
+        uc12 [label="Compare ML and DNN Results"];
+        uc13 [label="View Performance Reports"];
+        uc14 [label="Generate CSV Reports"];
+
+        {rank=same; uc1; uc2; uc3; uc4; uc5;
+        uc6; uc7; uc8; uc9; uc10; uc11;
+        uc12; uc13; uc14;}
+    }
+
+    api [
+        label="<<external system>>\nOpenAI API",
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#FEF3C7",
+        color="#D97706",
+        fontcolor="#92400E"
+    ];
+
+    engineer -> uc1;
+    engineer -> uc2;
+    engineer -> uc3;
+
+    admin -> uc4;
+    admin -> uc5;
+    admin -> uc3;
+
+    support -> uc6;
+    support -> uc7;
+    support -> uc8;
+
+    analyst -> uc9;
+    analyst -> uc10;
+    analyst -> uc11;
+    analyst -> uc12;
+    analyst -> uc14;
+
+    manager -> uc13;
+    manager -> uc2;
+
+    uc7 -> api;
+}

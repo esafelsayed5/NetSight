@@ -1,3 +1,7 @@
+test_delete_blocked (test_database_security.TestDatabaseSecurity) ... ok
+test_insert_blocked (test_database_security.TestDatabaseSecurity) ... ok
+test_select_allowed (test_database_security.TestDatabaseSecurity) ... ok
+test_update_blocked (test_database_security.TestDatabaseSecurity) ... ok
 test_cells_kpis_integration (test_integration.TestIntegration) ... ok
 test_database_gpt_integration (test_integration.TestIntegration) ... ok
 test_database_pandas_integration (test_integration.TestIntegration) ... ok
@@ -15,27 +19,27 @@ test_mongodb (test_selenium.TestNetSightBrowser) ... ok
 test_network_alert (test_selenium.TestNetSightBrowser) ... ok
 test_spark_sql (test_selenium.TestNetSightBrowser) ... ok
 test_ticket_assistant (test_selenium.TestNetSightBrowser) ... ok
-test_active_cells (test_system.TestNetSightSystem) ... 2026-12-28 01:53:47.060 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_active_cells (test_system.TestNetSightSystem) ... 2026-12-28 03:24:23.636 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_big_data_overview (test_system.TestNetSightSystem) ... 2026-12-28 01:53:47.600 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_big_data_overview (test_system.TestNetSightSystem) ... 2026-12-28 03:24:24.188 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_data_analytics (test_system.TestNetSightSystem) ... 2026-12-28 01:53:47.774 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_data_analytics (test_system.TestNetSightSystem) ... 2026-12-28 03:24:24.380 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_hadoop_spark (test_system.TestNetSightSystem) ... 2026-12-28 01:53:48.397 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_hadoop_spark (test_system.TestNetSightSystem) ... 2026-12-28 03:24:25.200 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_hypothesis_testing (test_system.TestNetSightSystem) ... 2026-12-28 01:53:48.661 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_hypothesis_testing (test_system.TestNetSightSystem) ... 2026-12-28 03:24:25.431 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_machine_deep_learning (test_system.TestNetSightSystem) ... 2026-12-28 01:53:48.823 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_machine_deep_learning (test_system.TestNetSightSystem) ... 2026-12-28 03:24:25.605 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_mongodb (test_system.TestNetSightSystem) ... 2026-12-28 01:53:49.220 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_mongodb (test_system.TestNetSightSystem) ... 2026-12-28 03:24:26.046 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_navigation_options (test_system.TestNetSightSystem) ... 2026-12-28 01:53:49.394 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_navigation_options (test_system.TestNetSightSystem) ... 2026-12-28 03:24:26.230 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_network_overview (test_system.TestNetSightSystem) ... 2026-12-28 01:53:48.948 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_network_overview (test_system.TestNetSightSystem) ... 2026-12-28 03:24:26.374 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_spark_sql_parquet (test_system.TestNetSightSystem) ... 2026-12-28 01:53:49.090 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_spark_sql_parquet (test_system.TestNetSightSystem) ... 2026-12-28 03:24:26.522 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_total_cells (test_system.TestNetSightSystem) ... 2026-12-28 01:53:49.270 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_total_cells (test_system.TestNetSightSystem) ... 2026-12-28 03:24:26.726 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_timeout_protection (test_timeout.TestTimeout) ... ok
 test_api_error (test_unit.TestTicketAssistant) ... ok
@@ -44,6 +48,6 @@ test_missing_api_key (test_unit.TestTicketAssistant) ... ok
 test_successful_response (test_unit.TestTicketAssistant) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 18.736s
+Ran 37 tests in 18.316s
 
 OK
