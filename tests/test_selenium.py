@@ -1,3 +1,4 @@
+import os
 import unittest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -20,7 +21,7 @@ class TestNetSightBrowser(unittest.TestCase):
         cls.wait = WebDriverWait(cls.driver, 30)
 
     def setUp(self):
-        self.driver.get("http://localhost:8501")
+        self.driver.get(os.getenv("BASE_URL", "http://localhost:8501"))
         self.wait_text("NetSight Network Dashboard")
 
     def wait_text(self, text):
