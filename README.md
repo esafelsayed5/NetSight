@@ -654,6 +654,14 @@ The offline demonstration is available without API credits.
 Live GPT response quality evaluation remains pending
 because sufficient API credits were unavailable.
 
+## Final Project Reports
+
+| Report | Download |
+|---|---|
+| Software Engineering Final Report | [PDF](reports/NetSight_Software_Engineering_Report.pdf) |
+| Big Data Final Report | [PDF](reports/NetSight_Big_Data_Report.pdf) |
+| Testing, Security and SQA Report | [PDF](reports/NetSight_Testing_Security_SQA.pdf) |
+
 ## Project Documentation
 
 ### Software Engineering
