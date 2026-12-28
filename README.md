@@ -1,20 +1,63 @@
 
-# NetSight - Network Monitoring Dashboard
+# NetSight - Telecom Network Monitoring and Big Data Analytics
+
+## Academic Project
+
+- Theme 9 - 5G/6G Network QoS Monitoring
+- Software Engineering - CCAS 4.3
+- Big Data - CCAS 5.18
+- Group 11
+
+## Team Members
+
+| Name | Student ID |
+|---|---|
+| Abdelhamid Yasser | 202200681 |
+| Esaf Tarek | 202201782 |
+| Ezat Ezat | 202102709 |
 
 ## Project Overview
 
-NetSight is a simple network monitoring project that helps analyze cellular network performance using Python, SQLite, Pandas, and Streamlit.
+NetSight is an integrated telecom network monitoring
+and big data analytics platform.
 
-The project monitors network cells, analyzes performance data, and identifies cells with poor network performance.
+The system combines network performance monitoring,
+database management, AI-assisted ticket analysis,
+distributed data processing and machine learning.
+
+The project analyzes one million simulated 4G and 5G
+network measurements across 100 network cells.
+
+## Key Features
+
+- Interactive network monitoring dashboard
+- Network health classification and alerts
+- AI-assisted support ticket analysis
+- Distributed big data processing
+- Statistical analysis and hypothesis testing
+- Machine learning and deep learning
+- Automated software testing
+- Docker containerization
+- Continuous integration and delivery
+- Security checks and recovery testing
 
 ## Technologies Used
 
-- Python
-- SQLite
-- Pandas
-- Streamlit
-- Git and GitHub
-- Ubuntu (WSL)
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Dashboard | Streamlit |
+| Databases | SQLite, MongoDB |
+| Big Data | Hadoop, HDFS, MapReduce, Spark |
+| Data Analysis | Pandas, NumPy, SciPy |
+| Visualization | Matplotlib, Streamlit |
+| Machine Learning | Spark MLlib |
+| Deep Learning | TensorFlow, Keras |
+| Generative AI | OpenAI API |
+| Testing | unittest, Selenium, Apache JMeter |
+| DevOps | Docker, GitHub Actions |
+| Version Control | Git, GitHub |
+| Environment | Ubuntu 22.04, WSL 2 |
 
 ## Database
 
@@ -106,7 +149,7 @@ source venv/bin/activate
 4. Install the required libraries if needed:
 
 ```bash
-pip install pandas streamlit
+python -m pip install -r requirements-dashboard.txt
 ```
 
 5. Start the dashboard:
@@ -118,10 +161,6 @@ streamlit run dashboard.py
 6. Open the dashboard in your browser:
 
 http://localhost:8501
-
-## Conclusion
-
-NetSight demonstrates how Python, SQLite, Pandas, and Streamlit can be used together to monitor network performance, analyze cellular network data, and identify network problems using a simple interactive dashboard.
 
 ## Hadoop HDFS Integration
 
@@ -403,3 +442,281 @@ The project demonstrates data storage, processing,
 statistical analysis, visualization and throughput
 prediction using one million simulated network records.
 
+
+## Software Testing and Quality Assurance
+
+The project includes automated testing, manual acceptance
+testing, performance evaluation and security validation.
+
+### Automated Testing Results
+
+| Testing Type | Tool | Passed |
+|---|---|---:|
+| Unit Testing | unittest | 4/4 |
+| Integration Testing | unittest | 6/6 |
+| System Testing | Streamlit AppTest | 11/11 |
+| Browser Testing | Selenium | 10/10 |
+| API Security Testing | unittest | 1/1 |
+| Database Security Testing | unittest | 4/4 |
+| Timeout Testing | unittest | 1/1 |
+| **Total** | | **37/37** |
+
+- Automated test success rate of 100%.
+- Execution time of 18.316 seconds.
+- All 9 manual acceptance tests passed.
+
+### Performance Testing
+
+Apache JMeter was used to measure local HTTP performance.
+
+| Metric | Result |
+|---|---:|
+| Virtual Users | 5 |
+| Total Requests | 50 |
+| Successful Requests | 50 |
+| Error Rate | 0% |
+| Average Response Time | 2.3 ms |
+| Maximum Response Time | 29 ms |
+| 95th Percentile | 4 ms |
+
+These measurements cover local HTTP requests.
+Full browser rendering and production-scale traffic
+were outside the test scope.
+
+### Security Controls
+
+- Read-only SQLite dashboard connections.
+- API credentials stored in environment variables.
+- Sensitive files excluded from Git and Docker builds.
+- API timeout configured at 30 seconds.
+- Controlled API exception handling.
+- Non-root Docker execution.
+- Localhost-only container port binding.
+
+### Database Security Validation
+
+| Operation | Expected Behavior | Result |
+|---|---|---|
+| SELECT | Allowed | Passed |
+| INSERT | Blocked | Passed |
+| UPDATE | Blocked | Passed |
+| DELETE | Blocked | Passed |
+
+### Availability and Recovery
+
+Docker automatic recovery was tested by terminating
+the main application process inside the container.
+
+| Metric | Result |
+|---|---|
+| Restart Policy | unless-stopped |
+| Initial Restart Count | 0 |
+| Final Restart Count | 1 |
+| Container Status | Running |
+| Health Status | Healthy |
+| HTTP Health Response | OK |
+
+The application was healthy when checked after 45 seconds.
+
+### Testing Documentation
+
+- [Automated Test Results](tests/test_results.txt)
+- [Testing Source Code](tests/)
+- [JMeter Test Plan](tests/performance_test.jmx)
+- [Performance Statistics](tests/performance_report/statistics.json)
+- [Software Quality Assurance Plan](docs/sqa_plan.md)
+
+## Docker Deployment
+
+NetSight supports containerized deployment using Docker.
+
+The Docker image includes the Streamlit dashboard,
+SQLite database and previously generated analytics results.
+
+### Build the Docker Image
+
+```bash
+docker build -t netsight-dashboard:1.1 .
+```
+
+### Run the Container
+
+```bash
+docker run -d --name netsight-secure \
+--restart unless-stopped \
+-p 127.0.0.1:18503:8501 \
+netsight-dashboard:1.1
+```
+
+Open the dashboard at http://localhost:18503
+
+### Docker Configuration
+
+| Configuration | Value |
+|---|---|
+| Base Image | Python 3.10 Slim |
+| Container Port | 8501 |
+| Host Port | 18503 |
+| Execution User | Non-root |
+| Health Check Interval | 30 seconds |
+| Restart Policy | unless-stopped |
+
+### Monitoring and Logging
+
+```bash
+docker ps
+docker stats netsight-secure --no-stream
+docker logs netsight-secure
+```
+
+## Continuous Integration and Delivery
+
+GitHub Actions automates application building,
+testing and Docker image delivery.
+
+### Pipeline Stages
+
+1. Checkout repository.
+2. Configure Python environment.
+3. Install dependencies.
+4. Build Docker image.
+5. Start Docker container.
+6. Verify container health.
+7. Execute automated tests.
+8. Monitor container resources.
+9. Collect application logs.
+10. Upload test results.
+11. Deliver Docker image on successful main pushes.
+12. Clean up the container.
+
+### Recorded Pipeline Results
+
+| Workflow | Duration | Status |
+|---|---|---|
+| Docker Feature Branch | 2m 34s | Passed |
+| Docker Pull Request | 2m 37s | Passed |
+| Main Branch Merge | 2m 48s | Passed |
+
+### Delivered Artifacts
+
+| Artifact | Recorded Size |
+|---|---:|
+| Docker Image | 173 MB |
+| Test Results | 777 Bytes |
+
+### DevOps Files
+
+- [Dockerfile](Dockerfile)
+- [Docker Ignore](.dockerignore)
+- [Dashboard Dependencies](requirements-dashboard.txt)
+- [CI/CD Workflow](.github/workflows/ci-cd.yml)
+- [GitHub Actions](https://github.com/esafelsayed5/NetSight/actions)
+
+
+## GPT Ticket Assistant
+
+NetSight integrates the OpenAI API to assist
+support engineers with network fault tickets.
+
+### Features
+
+- Ticket summarization.
+- Possible technical cause identification.
+- Three safe troubleshooting steps.
+- Structured responses in simple English.
+- Offline demonstration mode.
+- API exception and timeout handling.
+
+### Configuration
+
+| Parameter | Value |
+|---|---|
+| Model | gpt-5.4-mini |
+| API | OpenAI Responses API |
+| Input Format | JSON |
+| Maximum Output Tokens | 400 |
+| Timeout | 30 seconds |
+| Automatic Retries | 0 |
+
+### API Key Setup
+
+For live GPT functionality during local execution,
+create a private `.env` file in the project root.
+
+```text
+OPENAI_API_KEY=your_api_key_here
+```
+
+Never commit real API credentials to GitHub.
+
+The offline demonstration is available without API credits.
+
+Live GPT response quality evaluation remains pending
+because sufficient API credits were unavailable.
+
+## Project Documentation
+
+### Software Engineering
+
+- [Software Requirements Specification](docs/requirements.md)
+- [Agile and Scrum Plan](docs/agile_scrum.md)
+- [Software Quality Assurance Plan](docs/sqa_plan.md)
+- [GPT Prompt Engineering and Evaluation](docs/prompt_engineering.md)
+
+### System Design
+
+- [Entity Relationship Diagram](docs/erd.png)
+- [System Architecture](docs/architecture.png)
+- [UML Use Case Diagram](docs/use_case.png)
+
+### Entity Relationship Diagram
+
+![ERD](docs/erd.png)
+
+### UML Use Case Diagram
+
+![Use Case Diagram](docs/use_case.png)
+
+## Running Automated Tests
+
+Start the Streamlit dashboard on port 8501.
+
+Install the additional test dependencies.
+
+```bash
+python -m pip install selenium==4.55.0 pysqlite3-binary
+```
+
+Run the automated test suite.
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Run Selenium tests against the Docker deployment.
+
+```bash
+BASE_URL=http://localhost:18503 python -m unittest discover -s tests -p "test_selenium.py" -v
+```
+
+## Future Improvements
+
+- Live GPT response evaluation.
+- Multi-node Hadoop deployment.
+- Real-time network data collection.
+- Improved prediction accuracy.
+- Extended security and performance testing.
+
+## Conclusion
+
+NetSight combines software engineering and big data
+analytics to support telecom network monitoring.
+
+The project demonstrates relational and NoSQL databases,
+distributed processing, statistical analysis, machine
+learning, AI-assisted ticket analysis and automated testing.
+
+The dashboard was successfully containerized and tested
+using Docker and GitHub Actions.
+
+All 37 automated tests passed in the recorded local run.
