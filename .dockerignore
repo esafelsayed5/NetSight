@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+**/secrets.toml
+
+# Git
+.git
+.github
+
+# Python
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+
+# Testing
+tests/
+*.log
+
+# Large datasets and models
+bigdata/KPIs_*.csv
+analytics/cleaned_kpis.csv
+ml/train_data/
+ml/test_data/
+ml/random_forest_model/
+ml/*.keras
+
+# Temporary files
+*.tgz
+*.zip
+dashboard_backup.py
